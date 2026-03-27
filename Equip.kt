@@ -1,3 +1,5 @@
+import model.*
+
 //classe equip
 class Equip(
     val idEquip: String,
