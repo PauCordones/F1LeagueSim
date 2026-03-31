@@ -1,5 +1,5 @@
 import kotlin.system.exitProcess
-
+import model.*
 fun main() {
 
     val pilots = mutableListOf<Pilot>()
@@ -32,10 +32,22 @@ fun main() {
                 val nom = readln()
 
                 print("País: ")
-                val pais = readln()
+                val pais = try {
+                    Pais.valueOf(readln().uppercase())
+                } catch (e: Exception) {
+                    println("País no vàlid.")
+                    continue
+                }
 
                 print("Número: ")
-                val numero = readln().toInt()
+                val numero = try {
+                    val num = readln().toInt()
+                    if (num <= 0) throw IllegalArgumentException("El número del pilot ha de ser positiu.")
+                    num
+                } catch (e: Exception) {
+                    println("Número no vàlid: ${e.message}")
+                    continue
+                }
 
                 val pilot = Pilot(id, nom, pais, numero)
                 pilots.add(pilot)
