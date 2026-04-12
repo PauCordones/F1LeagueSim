@@ -2,9 +2,9 @@ import kotlin.system.exitProcess
 import model.*
 fun main() {
 
-    val pilots = mutableListOf<Pilot>()
-    val equips = mutableListOf<Equip>()
-    val curses = mutableListOf<Cursa>()
+    val pilots = pilotRepository.findAll().toMutableList()
+    val equips = equipRepository.findAll().toMutableList()
+    val curses = cursaRepository.findAll().toMutableList()
 
     println("Dades carregades.")
 
@@ -42,7 +42,7 @@ fun main() {
                 print("Número: ")
                 val numero = try {
                     val num = readln().toInt()
-                    if (num <= 0) throw IllegalArgumentException("El número del pilot ha de ser positiu.")
+                    if (num <= 0) throw IllegalArgumentException("El número del pilot ha de ser més gran que 0.")
                     num
                 } catch (e: Exception) {
                     println("Número no vàlid: ${e.message}")
@@ -51,6 +51,7 @@ fun main() {
 
                 val pilot = Pilot(id, nom, pais, numero)
                 pilots.add(pilot)
+                pilotRepository.save(pilot)
 
                 println("El pilot ${pilot.nom} s'ha registrat correctament.")
             }
@@ -67,6 +68,7 @@ fun main() {
 
                 val equip = Equip(id, nom, pressupost)
                 equips.add(equip)
+                equipRepository.save(equip)
 
                 println("Equip creat.")
             }
@@ -87,6 +89,7 @@ fun main() {
                     println("Equip no trobat.")
                 } else {
                     equip.afegirPilot(pilot)
+                    equipRepository.updateAll(equips)
                     println("El pilot ${pilot.nom} ha entrat al següent equip: ${equip.nomEquip}")
                 }
             }
@@ -136,6 +139,7 @@ fun main() {
                     println("Aquest pilot no està en aquest equip.")
                 } else {
                     equip.eliminarPilot(pilot)
+                    equipRepository.updateAll(equips)
                     println("El pilot ${pilot.nom} ha abandonat l'equip ${equip.nomEquip}.")
                 }
             }
@@ -172,11 +176,13 @@ fun main() {
                     val punts = readln().toInt()
 
                     pilot.punts += punts
+                    pilotRepository.updateAll(pilots)
 
                     cursa.afegirResultat(Resultat(pilot, posicio, punts))
                 }
 
                 curses.add(cursa)
+                cursaRepository.save(cursa)
                 println("Cursa registrada correctament.")
             }
 
